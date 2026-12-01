@@ -13,7 +13,7 @@ NATIVE_PKGS=(
   fastfetch fd ffmpegthumbnailer flameshot flatpak gamemode gamescope gemini-cli git
   git-lfs glfw grim gst-libav gst-plugins-bad gst-plugins-base gst-plugins-good
   gst-plugins-ugly hyprland kitty lsp-plugins-lv2 lutris man-pages
-  matugen meld neovim noto-fonts obs-studio opencode pipewire-jack plocate
+  matugen meld neovim noto-fonts obs-studio opencode plocate
   prismlauncher pv python qt5-wayland qt6-wayland quickshell ripgrep rofi
   slurp snapper thunar ttf-meslo-nerd unrar upower vim
   vlc-plugins-all wireplumber wl-clipboard wtype xdg-desktop-portal-hyprland
@@ -26,7 +26,6 @@ echo "[3/3] Instalando paquetes de AUR..."
 AUR_PKGS=(
   antigravity
   bottles
-  brave-bin
   heroic-games-launcher
   jdk
   proton-cachyos-native

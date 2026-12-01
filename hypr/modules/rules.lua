@@ -38,9 +38,9 @@ hl.window_rule({
 hl.window_rule({
 	name = "WhatsApp",
 	match = {
-		initial_class = "(?i)^web.whatsapp.com$",
+		initial_class = "brave-web.whatsapp.com__-Default",
 	},
-	workspace = "9 silent",
+	workspace = "10 silent",
 })
 
 hl.layer_rule({

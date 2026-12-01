@@ -24,7 +24,7 @@
 !wallpapers/
 !wallpapers/**
 !quickshell/
-!quickshell/*
+!quickshell/**
 !README.md
 !temasVarios/
 !temasVarios/**
