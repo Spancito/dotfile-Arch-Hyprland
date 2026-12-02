@@ -8,6 +8,7 @@ Rectangle {
     id: root
 
     property var audioWaveService: null
+    property var lyricsService: null
     readonly property var currentBars: root.audioWaveService ? root.audioWaveService.bars : []
     signal leftClicked(real moduleX)
 

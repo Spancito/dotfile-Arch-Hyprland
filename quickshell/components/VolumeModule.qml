@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Shapes
 import Quickshell
 import Quickshell.Services.Pipewire
+import Quickshell.Widgets
 import ".."
 
 Rectangle {
@@ -65,17 +66,12 @@ Rectangle {
         }
     }
 
-    Text {
+    readonly property string volumeIconName: root.muted || root.level <= 0.001 ? "audio-volume-muted" : (root.level < 0.33 ? "audio-volume-low" : (root.level < 0.66 ? "audio-volume-medium" : "audio-volume-high"))
+
+    IconImage {
         anchors.centerIn: parent
-        font.family: Theme.fontUI
-        font.pixelSize: 13
-        color: root.muted ? Theme.textDim : Theme.text
-        text: {
-            if (root.muted || root.level <= 0.001) return "󰝟";
-            if (root.level < 0.33) return "󰕿";
-            if (root.level < 0.66) return "󰖀";
-            return "󰕾";
-        }
+        implicitSize: 16
+        source: Quickshell.iconPath(root.volumeIconName, true)
     }
 
     MouseArea {

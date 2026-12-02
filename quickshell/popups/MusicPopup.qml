@@ -8,8 +8,16 @@ PanelWindow {
     id: root
 
     property var targetScreen: null
+    property var lyricsService: null
     property int targetX: 0
     property bool opened: false
+
+    readonly property bool isSpotify: {
+        if (!activePlayer) return false;
+        var id = (activePlayer.identity || "").toLowerCase();
+        var db = (activePlayer.dbusName || "").toLowerCase();
+        return id.indexOf("spotify") !== -1 || db.indexOf("spotify") !== -1;
+    }
 
     screen: targetScreen
     visible: opened
@@ -178,6 +186,33 @@ PanelWindow {
                         onClicked: {
                             if (root.activePlayer && root.activePlayer.canGoNext) {
                                 root.activePlayer.next();
+                            }
+                        }
+                    }
+                }
+
+                Rectangle {
+                    visible: root.isSpotify && root.lyricsService !== null
+                    width: 40
+                    height: 40
+                    radius: 20
+                    color: root.lyricsService && root.lyricsService.enabled ? Theme.primary : (lyricsMouse.containsMouse ? Theme.chipHover : Theme.chip)
+
+                    Text {
+                        anchors.centerIn: parent
+                        text: "󰎈"
+                        font.pixelSize: 18
+                        color: root.lyricsService && root.lyricsService.enabled ? Theme.on_primary : Theme.text
+                    }
+
+                    MouseArea {
+                        id: lyricsMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: {
+                            if (root.lyricsService) {
+                                root.lyricsService.enabled = !root.lyricsService.enabled;
                             }
                         }
                     }

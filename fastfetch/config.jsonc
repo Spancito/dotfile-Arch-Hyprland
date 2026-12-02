@@ -3,7 +3,7 @@
   "logo": {
     "type": "builtin",
     "source": "arch",
-    "color": {"1": "#c3c6d6", "2": "#c6c6cd"},
+    "color": {"1": "#bbc8d4", "2": "#c3c7cc"},
     "padding": {
       "top": 1,
       "left": 2,
@@ -13,9 +13,9 @@
   "display": {
     "separator": " 󰁕 ",
     "color": {
-      "keys": "#c3c6d6",
-      "title": "#c3c6d6",
-      "separator": "#d6c4aa"
+      "keys": "#bbc8d4",
+      "title": "#bbc8d4",
+      "separator": "#ddc2ab"
     }
   },
   "modules": [
@@ -23,73 +23,73 @@
     {
       "type": "title",
       "color": {
-        "user": "#c3c6d6",
-        "at": "#909096",
-        "host": "#c6c6cd"
+        "user": "#bbc8d4",
+        "at": "#8e9195",
+        "host": "#c3c7cc"
       }
     },
     {
       "type": "custom",
       "format": "────────────────────────────────────────",
-      "outputColor": "#46464c"
+      "outputColor": "#43474b"
     },
     "break",
     {
       "type": "os",
       "key": "╭─  OS",
-      "keyColor": "#c3c6d6"
+      "keyColor": "#bbc8d4"
     },
     {
       "type": "host",
       "key": "├─ 󰌢 PC",
-      "keyColor": "#c3c6d6"
+      "keyColor": "#bbc8d4"
     },
     {
       "type": "kernel",
       "key": "├─  Kernel",
-      "keyColor": "#c3c6d6"
+      "keyColor": "#bbc8d4"
     },
     {
       "type": "uptime",
       "key": "╰─ 󰅐 Uptime",
-      "keyColor": "#c3c6d6"
+      "keyColor": "#bbc8d4"
     },
     "break",
     {
       "type": "packages",
       "key": "╭─ 󰏖 Packages",
-      "keyColor": "#c6c6cd"
+      "keyColor": "#c3c7cc"
     },
     {
       "type": "shell",
       "key": "├─  Shell",
-      "keyColor": "#c6c6cd"
+      "keyColor": "#c3c7cc"
     },
     {
       "type": "wm",
       "key": "├─  WM",
-      "keyColor": "#c6c6cd"
+      "keyColor": "#c3c7cc"
     },
     {
       "type": "terminal",
       "key": "╰─  Terminal",
-      "keyColor": "#c6c6cd"
+      "keyColor": "#c3c7cc"
     },
     "break",
     {
       "type": "cpu",
       "key": "╭─  CPU",
-      "keyColor": "#d6c4aa"
+      "keyColor": "#ddc2ab"
     },
     {
       "type": "gpu",
       "key": "├─ 󰢮 GPU",
-      "keyColor": "#d6c4aa"
+      "keyColor": "#ddc2ab"
     },
     {
       "type": "memory",
       "key": "╰─  Memory",
-      "keyColor": "#d6c4aa"
+      "keyColor": "#ddc2ab"
     },
     "break"
   ]

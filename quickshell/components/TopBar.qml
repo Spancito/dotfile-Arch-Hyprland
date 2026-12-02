@@ -10,6 +10,7 @@ PanelWindow {
 
     required property var modelData
     property var audioWaveService: null
+    property var lyricsService: null
 
     signal toggleMusicPopup(var screenObj, real moduleX)
     signal toggleCalendarPopup(var screenObj)
@@ -189,6 +190,62 @@ PanelWindow {
                 monitorName: bar.screen ? bar.screen.name : ""
             }
 
+            Item {
+                id: barLyricsBox
+                anchors.left: workspacesMod.right
+                anchors.leftMargin: 12
+                anchors.verticalCenter: parent.verticalCenter
+                width: 240
+                height: 28
+                clip: true
+                visible: bar.lyricsService !== null && bar.lyricsService.enabled && bar.lyricsService.currentLine.length > 0
+
+                property string activeText: bar.lyricsService ? bar.lyricsService.currentLine : ""
+
+                onActiveTextChanged: {
+                    lyricSlideUp.restart();
+                    if (lyricText.implicitWidth > barLyricsBox.width) {
+                        lyricScroll.restart();
+                    } else {
+                        lyricScroll.stop();
+                        lyricText.x = 0;
+                    }
+                }
+
+                Text {
+                    id: lyricText
+                    y: 4
+                    text: barLyricsBox.activeText
+                    font.family: Theme.fontUI
+                    font.pixelSize: 12
+                    font.weight: Font.Medium
+                    color: Theme.primary
+
+                    NumberAnimation {
+                        id: lyricSlideUp
+                        target: lyricText
+                        property: "y"
+                        from: 22
+                        to: 4
+                        duration: 240
+                        easing.type: Easing.OutCubic
+                    }
+
+                    SequentialAnimation {
+                        id: lyricScroll
+                        PauseAnimation { duration: 700 }
+                        NumberAnimation {
+                            target: lyricText
+                            property: "x"
+                            from: 0
+                            to: Math.min(0, barLyricsBox.width - lyricText.implicitWidth - 8)
+                            duration: Math.max(1200, (lyricText.implicitWidth - barLyricsBox.width) * 28)
+                            easing.type: Easing.Linear
+                        }
+                    }
+                }
+            }
+
             ClockModule {
                 anchors.centerIn: parent
                 onLeftClicked: bar.toggleCalendarPopup(bar.screen)
@@ -204,6 +261,7 @@ PanelWindow {
                 MediaModule {
                     anchors.verticalCenter: parent.verticalCenter
                     audioWaveService: bar.audioWaveService
+                    lyricsService: bar.lyricsService
                     onLeftClicked: moduleX => bar.toggleMusicPopup(bar.screen, moduleX)
                 }
 

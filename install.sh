@@ -26,6 +26,7 @@ echo "[3/3] Instalando paquetes de AUR..."
 AUR_PKGS=(
   antigravity
   bottles
+  brave-bin
   heroic-games-launcher
   jdk
   proton-cachyos-native

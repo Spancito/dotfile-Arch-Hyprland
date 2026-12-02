@@ -1,3 +1,4 @@
+//@ pragma IconTheme Papirus
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -14,12 +15,17 @@ ShellRoot {
         id: waveService
     }
 
+    LyricsService {
+        id: lyricsSvc
+    }
+
     EventsService {
         id: eventsSvc
     }
 
     MusicPopup {
         id: musicPopup
+        lyricsService: lyricsSvc
     }
 
     CalendarPopup {
@@ -37,6 +43,10 @@ ShellRoot {
 
     WallpaperSelector {
         id: wallpaperSelector
+    }
+
+    NotificationPopup {
+        id: notificationPopup
     }
 
     function closeAllPopupsExcept(target) {
@@ -57,8 +67,17 @@ ShellRoot {
     Variants {
         model: Quickshell.screens
 
+        delegate: DesktopLyricsWidget {
+            lyricsService: lyricsSvc
+        }
+    }
+
+    Variants {
+        model: Quickshell.screens
+
         delegate: TopBar {
             audioWaveService: waveService
+            lyricsService: lyricsSvc
             onToggleMusicPopup: (screenObj, moduleX) => {
                 var willOpen = !(musicPopup.opened && musicPopup.targetScreen === screenObj);
                 root.closeAllPopupsExcept(musicPopup);
