@@ -1,2 +1,2 @@
 #!/bin/bash
-python ~/.config/matugen/scripts/generate_hyprcursor.py "#bbc8d4"
+python ~/.config/matugen/scripts/generate_hyprcursor.py "#bdc3fc"

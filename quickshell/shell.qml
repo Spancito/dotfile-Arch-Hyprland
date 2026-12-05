@@ -23,6 +23,10 @@ ShellRoot {
         id: eventsSvc
     }
 
+    WallpaperService {
+        id: wallpaperSvc
+    }
+
     MusicPopup {
         id: musicPopup
         lyricsService: lyricsSvc
@@ -43,6 +47,7 @@ ShellRoot {
 
     WallpaperSelector {
         id: wallpaperSelector
+        wallpaperService: wallpaperSvc
     }
 
     NotificationPopup {
@@ -54,6 +59,14 @@ ShellRoot {
         if (target !== calendarPopup) calendarPopup.opened = false;
         if (target !== gamesPopup) gamesPopup.opened = false;
         if (target !== volumePopup) volumePopup.opened = false;
+    }
+
+    Variants {
+        model: Quickshell.screens
+
+        delegate: WallpaperLayer {
+            wallpaperService: wallpaperSvc
+        }
     }
 
     Variants {
@@ -141,22 +154,7 @@ ShellRoot {
         }
     }
 
-    Process {
-        id: randomWallpaperProc
-    }
-
     function changeRandomWallpaper() {
-        var wpDir = Quickshell.env("HOME") + "/.config/wallpapers/Pictures/Wallpapers";
-        var cmd = "pgrep -x awww-daemon >/dev/null 2>&1 || awww-daemon >/dev/null 2>&1 & " +
-                  "archivo=$(find '" + wpDir + "' -maxdepth 1 -type f \\( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \\) | shuf -n 1); " +
-                  "if [ -n \"$archivo\" ]; then " +
-                  "  awww img \"$archivo\" --transition-type any --transition-angle 30 --transition-step 90 --transition-duration 1.5 & " +
-                  "  (HEX=$(python3 " + Quickshell.env("HOME") + "/.config/quickshell/scripts/dominant_color.py \"$archivo\" 2>/dev/null); " +
-                  "  if [ -n \"$HEX\" ]; then matugen color hex \"$HEX\" --type scheme-fidelity; else matugen image \"$archivo\" --type scheme-fidelity; fi; hyprctl reload); " +
-                  "  echo \"$archivo\" > /tmp/current_wallpaper_path; " +
-                  "fi";
-        randomWallpaperProc.running = false;
-        randomWallpaperProc.command = ["bash", "-c", cmd];
-        randomWallpaperProc.running = true;
+        wallpaperSvc.changeRandomWallpaper();
     }
 }
