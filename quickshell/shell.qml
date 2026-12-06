@@ -65,7 +65,9 @@ ShellRoot {
         model: Quickshell.screens
 
         delegate: WallpaperLayer {
+            required property var modelData
             wallpaperService: wallpaperSvc
+            screen: modelData
         }
     }
 

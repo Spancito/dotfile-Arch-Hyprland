@@ -1,27 +1,27 @@
 * {
-    primary: #bdc3fc;
-    secondary: #c4c4de;
+    primary: #bdc2ff;
+    secondary: #bdc2ff;
     tertiary: #ffb4a7;
     error: #ffb4ab;
 
-    surface: #131316;
-    surface-container: #1f1f23;
-    surface-container-highest: #353438;
+    surface: #12131b;
+    surface-container: #1e1f27;
+    surface-container-highest: #34343d;
 
-    on-surface: #e4e1e6;
-    on-surface-variant: #c7c5d0;
-    outline: #91909a;
+    on-surface: #e3e1ed;
+    on-surface-variant: #c6c5d7;
+    outline: #8f8fa0;
 
-    bg0: #131316;
-    bg0-transparent: #131316B3;
-    bg1: #1b1b1f;
-    bg2: #1f1f23;
-    bg2-transparent: #1f1f23B3;
-    bg3: #353438;
-    bg4: #39393d;
-    text: #e4e1e6;
+    bg0: #12131b;
+    bg0-transparent: #12131bB3;
+    bg1: #1a1b23;
+    bg2: #1e1f27;
+    bg2-transparent: #1e1f27B3;
+    bg3: #34343d;
+    bg4: #383842;
+    text: #e3e1ed;
     red: #ffb4ab;
     green: #ffb4a7;
-    blue: #bdc3fc;
-    grey1: #c7c5d0;
+    blue: #bdc2ff;
+    grey1: #c6c5d7;
 }

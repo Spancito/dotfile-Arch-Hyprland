@@ -270,6 +270,10 @@ PanelWindow {
                     barWindow: bar
                 }
 
+                MouseBatteryModule {
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+
                 VolumeModule {
                     anchors.verticalCenter: parent.verticalCenter
                     onLeftClicked: bar.toggleVolumePopup(bar.screen)

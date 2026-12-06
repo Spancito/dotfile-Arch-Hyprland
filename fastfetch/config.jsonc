@@ -3,7 +3,7 @@
   "logo": {
     "type": "builtin",
     "source": "arch",
-    "color": {"1": "#bdc3fc", "2": "#c4c4de"},
+    "color": {"1": "#bdc2ff", "2": "#bdc2ff"},
     "padding": {
       "top": 1,
       "left": 2,
@@ -13,8 +13,8 @@
   "display": {
     "separator": " 󰁕 ",
     "color": {
-      "keys": "#bdc3fc",
-      "title": "#bdc3fc",
+      "keys": "#bdc2ff",
+      "title": "#bdc2ff",
       "separator": "#ffb4a7"
     }
   },
@@ -23,57 +23,57 @@
     {
       "type": "title",
       "color": {
-        "user": "#bdc3fc",
-        "at": "#91909a",
-        "host": "#c4c4de"
+        "user": "#bdc2ff",
+        "at": "#8f8fa0",
+        "host": "#bdc2ff"
       }
     },
     {
       "type": "custom",
       "format": "────────────────────────────────────────",
-      "outputColor": "#46464f"
+      "outputColor": "#454655"
     },
     "break",
     {
       "type": "os",
       "key": "╭─  OS",
-      "keyColor": "#bdc3fc"
+      "keyColor": "#bdc2ff"
     },
     {
       "type": "host",
       "key": "├─ 󰌢 PC",
-      "keyColor": "#bdc3fc"
+      "keyColor": "#bdc2ff"
     },
     {
       "type": "kernel",
       "key": "├─  Kernel",
-      "keyColor": "#bdc3fc"
+      "keyColor": "#bdc2ff"
     },
     {
       "type": "uptime",
       "key": "╰─ 󰅐 Uptime",
-      "keyColor": "#bdc3fc"
+      "keyColor": "#bdc2ff"
     },
     "break",
     {
       "type": "packages",
       "key": "╭─ 󰏖 Packages",
-      "keyColor": "#c4c4de"
+      "keyColor": "#bdc2ff"
     },
     {
       "type": "shell",
       "key": "├─  Shell",
-      "keyColor": "#c4c4de"
+      "keyColor": "#bdc2ff"
     },
     {
       "type": "wm",
       "key": "├─  WM",
-      "keyColor": "#c4c4de"
+      "keyColor": "#bdc2ff"
     },
     {
       "type": "terminal",
       "key": "╰─  Terminal",
-      "keyColor": "#c4c4de"
+      "keyColor": "#bdc2ff"
     },
     "break",
     {

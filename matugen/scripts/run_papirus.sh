@@ -1,2 +1,2 @@
 #!/bin/bash
-python ~/.config/matugen/scripts/update_papirus.py "#bdc3fc"
+python ~/.config/matugen/scripts/update_papirus.py "#bdc2ff"
